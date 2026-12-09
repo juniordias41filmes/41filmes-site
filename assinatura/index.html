@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Assinatura de e-mail | 41Filmes</title>
+<style>
+body{margin:0;background:#f3f3f1;font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#222}
+.w{max-width:640px;margin:48px auto;padding:0 20px}
+h1{font:400 30px Georgia,serif;margin:0 0 6px}
+.box{background:#fff;border:1px solid #e2e2de;border-radius:10px;padding:28px;margin:22px 0}
+button{background:#111;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:15px;cursor:pointer}
+ol{padding-left:20px}li{margin:4px 0}.ok{color:#1a7f37;margin-left:12px;display:none}
+</style></head><body><div class="w">
+<h1>Assinatura de e-mail</h1>
+<p>Clique em <b>Copiar assinatura</b> e cole no Gmail.</p>
+
+<div class="box" id="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#222222;border-collapse:collapse">
+<tr>
+<td style="padding:0 18px 0 0;vertical-align:middle;border-right:1px solid #dddddd">
+<a href="https://41filmes.com/" style="text-decoration:none"><img src="https://41filmes.com/assinatura/logo.png" width="120" height="47" alt="41Filmes" style="display:block;border:0;width:120px;height:47px"></a>
+</td>
+<td style="padding:0 0 0 18px;vertical-align:middle;font-size:13px;line-height:20px">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:24px;color:#111111">Junior Dias</div>
+<div style="color:#777777">Diretor &middot; 41Filmes &middot; Curitiba</div>
+<div style="padding-top:6px"><a href="https://wa.me/5541997041024" style="color:#222222;text-decoration:none">WhatsApp +55 41 99704-1024</a></div>
+<div><a href="https://41filmes.com/" style="color:#222222;text-decoration:none">41filmes.com</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/41filmes/" style="color:#222222;text-decoration:none">@41filmes</a></div>
+</td>
+</tr>
+</table>
+</div>
+
+<button id="cp">Copiar assinatura</button><span class="ok" id="ok">Copiada ✓</span>
+
+<div class="box">
+<b>Como colocar no Gmail (no computador)</b>
+<ol>
+<li>No Gmail do <b>junior@41filmes.com</b>, clique na engrenagem ⚙️ › <b>Ver todas as configurações</b>.</li>
+<li>Na aba <b>Geral</b>, desça até <b>Assinatura</b> › <b>Criar nova</b> › dê o nome <i>41Filmes</i>.</li>
+<li>Cole (Cmd+V) na caixa de texto.</li>
+<li>Logo abaixo, em <b>Padrões de assinatura</b>, escolha <i>41Filmes</i> para "novos e-mails" e "respostas/encaminhamentos".</li>
+<li>Marque a opção de inserir a assinatura <b>antes do texto citado</b> nas respostas.</li>
+<li>Desça até o fim da página e clique em <b>Salvar alterações</b>.</li>
+</ol>
+<p style="color:#777;margin:0">No celular, o app do Gmail tem uma assinatura separada, só de texto (Configurações › sua conta › Assinatura para dispositivos móveis). Se quiser, coloque: <i>Junior Dias · 41Filmes · 41filmes.com</i></p>
+</div>
+</div>
+<script>
+document.getElementById('cp').onclick=async()=>{
+ const el=document.getElementById('sig');const html=el.innerHTML,txt=el.innerText;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);}
+ catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+ document.getElementById('ok').style.display='inline';
+};
+</script>
+</body></html>
