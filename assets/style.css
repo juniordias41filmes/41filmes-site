@@ -144,3 +144,11 @@ body.lock{overflow:hidden}
 .lb img{max-width:92vw;max-height:90vh;object-fit:contain}
 .lb button{position:absolute;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:16px;opacity:.75}
 .lb button:hover{opacity:1}.lbx{top:8px;right:12px;font-size:28px!important}.lbp{left:8px}.lbn{right:8px}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.plano{border:1px solid var(--line);border-radius:4px;padding:28px 24px;display:flex;flex-direction:column}
+.plano.on{border-color:rgba(243,239,232,.5);background:var(--card)}
+.plano .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.plano b{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;margin:10px 0 6px}
+.plano .pr{font-size:34px;margin:4px 0 16px}.plano .pr small{font-size:13px;color:var(--muted)}
+.plano ul{list-style:none;padding:0;margin:0 0 22px;flex:1}.plano li{font-size:14px;color:rgba(243,239,232,.72);padding:7px 0;border-top:1px solid var(--line)}
+.plano .btn{align-self:flex-start}
