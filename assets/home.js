@@ -1,34 +1,33 @@
-(()=>{const R=JSON.parse(document.getElementById('reel').textContent);
-const $=i=>document.getElementById(i),v=$('v'),tl=$('tl'),ag=$('ag'),nb=$('nome').firstElementChild,ns=$('nome').lastElementChild,cl=[...tl.querySelectorAll('.clip')];
-const pe=matchMedia('(max-aspect-ratio:4/5)').matches,o=pe?'v':'h',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-v.poster='/img/reel/poster_'+o+'.jpg';v.src='/video/reel_'+o+'.mp4';
-let at=-1,arr=false,alvo=null;
-function cabe(){nb.style.fontSize='100px';const w=nb.parentElement.clientWidth,r=document.createRange();r.selectNodeContents(nb);
- const lim=pe?innerWidth*.25:Math.min(innerWidth*.15,innerHeight*.3);nb.style.fontSize=Math.min(lim,100*w/r.getBoundingClientRect().width*.99)+'px'}
-function mostra(t){let i=R.f.findIndex(f=>t<f.b-.001);if(i<0)i=R.f.length-1;
- ag.style.transform='translateX('+(t/R.dur*tl.clientWidth)+'px)';
- if(i!==at){at=i;const f=R.f[i];nb.textContent=f.c;ns.textContent=f.s;$('tela').href='/'+f.slug+'/';$('tela').setAttribute('aria-label',f.c+', '+f.s);cl.forEach((c,k)=>c.classList.toggle('on',k===i));cabe()}}
-function vai(t){alvo=Math.max(0,Math.min(R.dur-.05,t));mostra(alvo);if(!v.seeking){v.currentTime=alvo}}
-v.addEventListener('seeked',()=>{if(alvo!==null&&Math.abs(v.currentTime-alvo)>.03)v.currentTime=alvo;else if(!arr)alvo=null});
-(function q(){if(!arr&&alvo===null)mostra(v.currentTime);requestAnimationFrame(q)})();
+(()=>{const R=JSON.parse(document.getElementById('dados').textContent),il=document.getElementById('ilha'),tl=document.getElementById('tl'),N=R.f.length;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;let cs=[],visivel=true,pega=null;
+const quantas=()=>Math.max(1,Math.min(5,Math.round(il.clientWidth/il.clientHeight/.5625)));
+function cabe(c){const L=c.el.parentElement.clientWidth/cs.length-(c.i?34:tl.offsetLeft+14);c.b.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(c.b);
+ c.b.style.fontSize=Math.min(innerHeight*.17,100*L/r.getBoundingClientRect().width*.98)+'px'}
+function mostra(c,t){let i=R.f.findIndex(f=>t<f.b-.001);if(i<0)i=N-1;c.ag.style.transform='translateX('+t/R.dur*tl.clientWidth+'px)';
+ if(i!==c.at){c.at=i;const o=cs.find(o=>o!==c&&o.at===i);if(o)for(let k=0;k<N;k++){const j=(i+(N>>1)+k)%N;if(!cs.some(q=>q.at===j)){vai(o,R.f[j].a+.02);break}}const f=R.f[i];c.b.textContent=f.c;c.s.textContent=f.s;c.el.href='/'+f.slug+'/';c.el.setAttribute('aria-label',f.c+', '+f.s);cabe(c);
+  [...tl.querySelectorAll('.clip')].forEach((k,n)=>k.classList.toggle('on',cs.some(c=>c.at===n)))}}
+const toca=c=>{if(!calmo&&visivel&&c!==pega)c.v.play().catch(()=>{})};
+function vai(c,t){c.alvo=Math.max(0,Math.min(R.dur-.05,t));mostra(c,c.alvo);if(!c.v.seeking)c.v.currentTime=c.alvo}
+function monta(){const n=quantas();if(n===cs.length)return cs.forEach(cabe);
+ cs.forEach(c=>{c.v.removeAttribute('src');c.v.load();c.el.remove();c.ag.remove()});cs=[];
+ for(let i=0;i<n;i++){const f=R.f[Math.round(i*N/n)%N],el=document.createElement('a');el.className='col';el.draggable=false;
+  el.innerHTML='<video muted loop playsinline preload="auto"></video><div><b></b><span></span></div>';
+  const ag=document.createElement('i');ag.className='ag';tl.append(ag);il.insertBefore(el,tl);
+  const v=el.firstChild,c={i,el,v,ag,b:el.querySelector('b'),s:el.querySelector('span'),at:-1,alvo:f.a+.02};cs.push(c);
+  v.muted=true;v.poster='/img/loop/'+f.k+'.jpg';v.src='/video/reel.mp4';
+  v.addEventListener('loadedmetadata',()=>{if(c.alvo!==null)v.currentTime=c.alvo;toca(c)});
+  v.addEventListener('seeked',()=>{if(c.alvo!==null&&Math.abs(v.currentTime-c.alvo)>.05)v.currentTime=c.alvo;else if(c!==pega)c.alvo=null})}
+ cs.forEach(c=>mostra(c,c.alvo))}
+(function q(){cs.forEach(c=>{if(c.alvo===null)mostra(c,c.v.currentTime)});requestAnimationFrame(q)})();
 const px=e=>{const r=tl.getBoundingClientRect();return(e.clientX-r.left)/r.width*R.dur};
-const toca=()=>{if(!calmo)v.play().catch(()=>{})},solta=()=>{if(!arr)return;arr=false;if(!v.seeking)alvo=null;toca()};
-tl.addEventListener('pointerdown',e=>{arr=true;v.pause();if(e.pointerType!=='mouse')tl.setPointerCapture(e.pointerId);vai(px(e))});
-tl.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!arr){arr=true;v.pause()}if(arr)vai(px(e))});
-tl.addEventListener('pointerleave',solta);tl.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')solta()});tl.addEventListener('pointercancel',solta);
-let x0=0;tl.addEventListener('pointerdown',e=>x0=e.clientX);
-tl.addEventListener('click',e=>{if(e.detail&&(pe||Math.abs(e.clientX-x0)>4))e.preventDefault()});tl.addEventListener('dragstart',e=>e.preventDefault());
-cl.forEach((c,i)=>c.addEventListener('focus',()=>{if(c.matches(':focus-visible'))vai(R.f[i].a+.02)}));
-addEventListener('keydown',e=>{if(scrollY>innerHeight*.5)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=R.f.length;vai(R.f[(at+(e.key==='ArrowRight'?1:n-1))%n].a+.02)}});
-addEventListener('resize',cabe);document.fonts.ready.then(cabe);document.fonts.load('600 100px Switzer').then(cabe);
-new IntersectionObserver(([e])=>{if(e.isIntersecting)toca();else v.pause()}).observe($('ilha'));
-/* muro de nomes: o nome acende o filme na tela toda */
-const mu=$('muro'),fu=$('fundo'),fi=fu.firstElementChild,ns2=[...mu.querySelectorAll('p a')];let cur=null;
-function acende(a){if(a===cur)return;cur&&cur.classList.remove('on');cur=a;mu.classList.toggle('tem',!!a);fu.classList.toggle('on',!!a);if(a){a.classList.add('on');fi.src=a.dataset.bg}}
-if(matchMedia('(hover:hover)').matches){ns2.forEach(a=>{a.addEventListener('mouseenter',()=>acende(a))});mu.addEventListener('mouseleave',()=>acende(null))}
-let ly=0;addEventListener('scroll',()=>{ly=scrollY;
- if(!matchMedia('(hover:hover)').matches||innerWidth<761){const m=mu.getBoundingClientRect(),c=innerHeight*.45;if(m.top>c||m.bottom<c)return acende(null);
-  const p=(c-m.top)/m.height;acende(ns2[Math.min(ns2.length-1,Math.max(0,Math.floor(p*ns2.length)))])}},{passive:true});
-ns2.forEach(a=>a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))acende(a)}));
-const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){ns2.forEach(a=>{new Image().src=a.dataset.bg});io.disconnect()}},{rootMargin:'300px'});io.observe(mu);
+const tempo=c=>c.alvo??c.v.currentTime;
+function solta(){if(!pega)return;const c=pega;pega=null;if(!c.v.seeking)c.alvo=null;toca(c)}
+function agarra(e){const t=px(e);if(!pega){pega=cs.reduce((a,b)=>Math.abs(tempo(b)-t)<Math.abs(tempo(a)-t)?b:a);pega.v.pause()}vai(pega,t)}
+tl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')tl.setPointerCapture(e.pointerId);agarra(e)});
+tl.addEventListener('pointermove',e=>{if(pega||e.pointerType==='mouse')agarra(e)});
+tl.addEventListener('pointerleave',solta);tl.addEventListener('pointercancel',solta);tl.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')solta()});
+addEventListener('resize',monta);document.fonts.load('600 100px Switzer').then(()=>cs.forEach(cabe));monta();
+new IntersectionObserver(([e])=>{visivel=e.isIntersecting;cs.forEach(c=>visivel?toca(c):c.v.pause())}).observe(il);
+const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:d})=>{if(d){if(!v.src)v.src=v.dataset.src;if(!calmo)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'15%'});
+document.querySelectorAll('#parede video').forEach(v=>io.observe(v));
 })();

@@ -16,23 +16,29 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* home: a timeline */
 #ilha{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;user-select:none;-webkit-user-select:none}
-#tela{position:absolute;inset:0;display:block}
-#tela video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-#tela:after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0000 22%,#0000 46%,#000b)}
-#nome{position:absolute;left:var(--p);right:var(--p);bottom:calc(var(--th) + 46px);pointer-events:none}
-#nome b{display:block;font-weight:600;letter-spacing:-.055em;word-spacing:.07em;line-height:.86;white-space:nowrap;font-size:13vw;margin-left:-.05em}
-#nome span{display:block;font-size:clamp(17px,1.7vw,26px);font-weight:500;margin-top:16px}
-#tl{position:absolute;left:var(--p);right:var(--p);bottom:18px;height:var(--th);cursor:ew-resize;touch-action:pan-y;background:url(/img/reel/tira.jpg) 0 0/100% 100%}
+#tl{position:absolute;left:var(--p);right:var(--p);bottom:18px;height:var(--th);cursor:ew-resize;touch-action:pan-y;background:url(/img/reel/tira-2.jpg) 0 0/100% 100%}
 .clip{position:absolute;top:0;bottom:0;border-right:3px solid #000;background:#0009;transition:background .15s}
 .clip:last-of-type{border:0}.clip.on{background:#0000}
-#ag{position:absolute;top:-12px;bottom:-6px;left:0;width:3px;margin-left:-1px;background:#fff;pointer-events:none;will-change:transform}
-#muro{position:relative;z-index:1;padding:clamp(90px,16vh,180px) var(--p);min-height:100vh}
-#muro p{font-weight:600;font-size:clamp(39px,7.35vw,132px);letter-spacing:-.05em;word-spacing:.05em;line-height:.98}
-#muro p a{transition:opacity .12s;white-space:nowrap;margin-right:.2em;display:inline-block}
-#muro.tem p a{opacity:.15}#muro.tem p a.on{opacity:1}
-#muro .tudo{position:relative;display:inline-block;margin-top:clamp(44px,8vh,90px)}
-#fundo{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none}#fundo.on{opacity:1}
-#fundo img{width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+
+/* home: filmes em pé + parede (27/12/2026) */
+#ilha{display:flex;gap:3px;background:#000}
+.col{position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden;display:block;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.col video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.col:after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0000 20%,#0000 52%,#000b)}
+.col div{position:absolute;z-index:1;left:var(--p);right:14px;bottom:calc(var(--th) + 46px)}
+.col b{display:block;font-weight:600;letter-spacing:-.05em;word-spacing:.07em;line-height:.88;white-space:nowrap;margin-left:-.04em}
+.col span{display:block;font-size:clamp(15px,1.25vw,20px);font-weight:500;margin-top:12px;white-space:nowrap}
+.col+.col div{left:20px}
+#tl{z-index:2}#tl .clip{pointer-events:none}
+.ag{position:absolute;top:-12px;bottom:-6px;left:0;width:3px;margin-left:-1px;background:#fff;pointer-events:none;will-change:transform}
+#parede{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding-top:3px;background:#000}
+#parede a{position:relative;aspect-ratio:9/16;overflow:hidden;background:#111}
+#parede video{width:100%;height:100%;object-fit:cover;display:block;transition:filter .15s}
+#parede a:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(#0000,#000a)}
+#parede b{position:absolute;z-index:1;left:12px;right:8px;bottom:11px;font-weight:600;font-size:clamp(12px,1.35vw,25px);letter-spacing:-.035em;line-height:1}
+@media(hover:hover){#parede a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}
+.mais{padding:clamp(34px,6vh,64px) var(--p) 0}
+@media(max-width:760px){.col div{bottom:calc(var(--th) + 40px)}#parede{grid-template-columns:repeat(3,minmax(0,1fr))}#parede b{left:8px;bottom:8px}}
 
 /* páginas */
 h1{font-weight:600;font-size:clamp(50px,11.4vw,220px);letter-spacing:-.055em;word-spacing:.06em;line-height:.88;margin-left:-.04em;padding-bottom:.08em;text-wrap:balance;overflow-wrap:break-word}
@@ -106,8 +112,7 @@ body.lock{overflow:hidden}
 
 @media(max-width:760px){
  .top{align-items:flex-start}.top{gap:10px}.logo img{width:104px}.nav{gap:12px;font-size:14px;padding-top:9px}
- #nome{bottom:calc(var(--th) + 40px)}
- #tl{bottom:14px;touch-action:none;background-image:url(/img/reel/tira_m.jpg)}.clip{border-right-width:2px}
+ #tl{bottom:14px;touch-action:none;background-image:url(/img/reel/tira-2m.jpg)}.clip{border-right-width:2px}
  .w12,.w7,.w6,.w5,.w4{grid-column:span 12}.r1,.r2,.r3{height:auto;aspect-ratio:4/5}
  .card .ov .c{font-size:34px}
  .salas{grid-template-columns:minmax(0,1fr)}.sala,.sala:last-child:nth-child(odd){grid-column:auto;height:auto;aspect-ratio:4/5}
